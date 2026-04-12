@@ -1,0 +1,47 @@
+{% extends "authenticated-base.html" %}
+
+{% block styles %}
+  /* Custom height for your list scroll */
+  #result {
+    margin-top: 10px;
+    height: 40vh;
+    overflow-y: scroll;
+  }
+{% endblock %}
+
+{% block subpage_content %}
+<div class="container-fluid p-4">
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Create Todo</h5>
+            <form name="addForm" method="POST" action="/todos">
+                <div class="input-group mb-3">
+                    <input type="text" name="text" class="form-control" placeholder="Enter Todo Text">
+                    <button class="btn btn-primary" type="submit">SAVE</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="list-group shadow-sm" id="result">
+      {% for todo in user.todos %}
+           <div class="list-group-item">
+              <div class="d-flex w-100 justify-content-between align-items-center">
+                  <form method="POST" action="toggle/{{todo.id}}" class="mb-0">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" onchange="this.form.submit()" {% if todo.done %} checked {% endif %}>
+                        <label class="form-check-label">
+                          {{ todo.text }}
+                        </label>
+                    </div>
+                  </form>
+                  <div class="btn-group">
+                    <a href="/editTodo/{{todo.id}}" class="btn btn-sm btn-outline-primary">EDIT</a>
+                    <a href="/deleteTodo/{{todo.id}}" class="btn btn-sm btn-outline-danger">DELETE</a>
+                  </div>
+              </div>
+          </div>
+      {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "authenticated-base.html" %}
+
+{% block styles %}
+  
+  #result {
+    margin-top: 10px;
+    height: 55vh;
+    overflow-y: scroll;
+  }
+{% endblock %}
+
+{% block subpage_content %} 
+<div class="container-fluid p-4">
+    <!-- Editing Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title text-primary">Editing Todo: {{ todo.text }}</h5>
+            <form name="editForm" method="POST" action="/editTodo/{{todo.id}}">
+                <div class="mb-3">
+                    <label for="text" class="form-label">Enter new todo text</label>
+                    <input type="text" name="text" id="text" placeholder="{{ todo.text }}" class="form-control">
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" type="submit">Update</button>
+                    <a class="btn btn-outline-secondary" href="/todos">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- The list below (Optional, same as your main page) -->
+    <div class="list-group shadow-sm" id="result">
+        {% for todo in user.todos %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="{% if todo.done %}text-muted{% endif %}">{{ todo.text }}</span>
+            <div class="btn-group">
+                <a href="/editTodo/{{todo.id}}" class="btn btn-sm btn-outline-primary">EDIT</a>
+                <a href="/deleteTodo/{{todo.id}}" class="btn btn-sm btn-outline-danger">DELETE</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

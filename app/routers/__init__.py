@@ -18,3 +18,7 @@ main_router.include_router(index_router)
 
 from .app import app_router
 main_router.include_router(app_router)
+
+
+from .todo import todo_router
+main_router.include_router(todo_router)

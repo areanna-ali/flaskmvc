@@ -44,7 +44,39 @@
 </head>
 
 <body>
-    {% block content %}{% endblock %}
+    <nav class="blue">
+        <div class="nav-wrapper">
+          <a href="#!" class="brand-logo center">{% block page %}{% endblock %}</a>
+          {% block link %}{% endblock %}
+        </div>
+      </nav>
+    
+      <div id="content">
+    
+        {% with messages = get_flashed_messages(request) %}
+        {% if messages %}
+    
+        <div id="alert" class="blue lighten-5 col s10 offset-s1">
+          {% for message in messages %}
+          <div style="font-weight: bold;text-align: center;font-size: 1.2em;margin-top: -5px;">{{ message['message'] }}
+          </div>
+          {% endfor %}
+          <a href="" id="close">&times;</a>
+        </div>
+    
+        {% endif %}
+        {% endwith %}
+    
+        {% block content %}{% endblock %}
+      </div>
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var elems = document.querySelectorAll('select');
+          var instances = M.FormSelect.init(elems);
+        });
+      </script>
 
 </body>
 
